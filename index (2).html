@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Musab Khan — SEO, AEO &amp; GEO Specialist</title>
+<meta name="description" content="Muhammad Musab Khan helps brands rank in Google, get cited by AI answers, and grow organic traffic — backed by real Search Console proof. Based in Karachi, Pakistan.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* =========================================================
+     TOKENS — "Citation Index" theme
+     Dark charcoal-plum ground, warm gold + verified-teal accents,
+     built around the idea of being the cited source, not just a rank.
+  ========================================================= */
+  :root{
+    --bg:        #15131B;   /* charcoal-plum, not pure black */
+    --bg-soft:   #1C1926;
+    --bg-card:   #201C2B;
+    --ink:       #F1ECE1;   /* warm off-white text */
+    --ink-soft:  #B8B2A6;
+    --ink-faint: #7C7768;
+    --line:      rgba(241,236,225,.12);
+    --line-soft: rgba(241,236,225,.07);
+    --gold:      #D6A84C;   /* citation / highlight accent */
+    --gold-soft: rgba(214,168,76,.14);
+    --teal:      #4FA694;   /* verified / growth accent */
+    --teal-soft: rgba(79,166,148,.14);
+    --shadow: 0 1px 2px rgba(0,0,0,.25), 0 24px 48px -24px rgba(0,0,0,.55);
+
+    --serif: 'Fraunces', Georgia, serif;
+    --sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono:  'IBM Plex Mono', 'SFMono-Regular', Menlo, monospace;
+
+    --container: 1180px;
+    --ease: cubic-bezier(.16,.8,.24,1);
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  /* faint citation-index texture: thin dotted rules, like footnote lines */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:0;
+    background-image: radial-gradient(rgba(241,236,225,.06) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(ellipse 75% 55% at 50% 0%, black 0%, transparent 70%);
+  }
+
+  img,svg{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ margin:0; padding:0; list-style:none; }
+  h1,h2,h3,h4,p{ margin:0; }
+
+  ::selection{ background:var(--gold); color:var(--bg); }
+
+  :focus-visible{
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .wrap{ max-width:var(--container); margin:0 auto; padding:0 40px; }
+  @media (max-width:720px){ .wrap{ padding:0 22px; } }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--gold); display:inline-block; }
+
+  /* =========================================================
+     REVEAL-ON-SCROLL
+  ========================================================= */
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+  .reveal-stagger > *{ transition-delay:calc(var(--i,0) * 90ms); }
+
+  /* =========================================================
+     NAV
+  ========================================================= */
+  header.site-nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:20px 0;
+    transition: padding .4s var(--ease), background .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
+    border-bottom: 1px solid transparent;
+  }
+  header.site-nav.scrolled{
+    padding:12px 0;
+    background:rgba(21,19,27,.86);
+    backdrop-filter:blur(10px) saturate(1.1);
+    border-color:var(--line);
+    box-shadow:0 8px 24px -18px rgba(0,0,0,.5);
+  }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand-mark{
+    width:34px; height:34px;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--serif); font-size:15px; font-weight:500;
+    flex-shrink:0;
+  }
+  .brand-name{ font-family:var(--serif); font-size:16.5px; letter-spacing:.01em; }
+  .brand-role{ font-family:var(--mono); font-size:10.5px; color:var(--ink-faint); letter-spacing:.06em; display:block; margin-top:1px; }
+
+  nav.links{ display:flex; align-items:center; gap:36px; }
+  nav.links a{ font-size:14px; color:var(--ink-soft); position:relative; padding:4px 0; }
+  nav.links a:not(.btn)::after{
+    content:""; position:absolute; left:0; bottom:0; height:1px; width:0;
+    background:var(--gold); transition:width .35s var(--ease);
+  }
+  nav.links a:not(.btn):hover::after{ width:100%; }
+  nav.links a:not(.btn):hover{ color:var(--ink); }
+
+  .btn{
+    font-family:var(--sans); font-weight:500; font-size:13.5px;
+    padding:10px 20px;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    display:inline-flex; align-items:center; gap:8px;
+    position:relative; overflow:hidden; isolation:isolate;
+  }
+  .btn::before{
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:var(--gold); transform:translateY(101%);
+    transition:transform .4s var(--ease);
+  }
+  .btn:hover{ color:var(--bg); }
+  .btn:hover::before{ transform:translateY(0); }
+  .btn-ghost{ border-color:var(--line); color:var(--ink); }
+  .btn-ghost::before{ background:var(--ink); }
+  .btn-ghost:hover{ color:var(--bg); }
+
+  .menu-toggle{ display:none; width:34px; height:34px; border:1px solid var(--line); align-items:center; justify-content:center; background:none; cursor:pointer; }
+  .menu-toggle span{ position:relative; width:16px; height:10px; }
+  .menu-toggle span::before,.menu-toggle span::after{
+    content:""; position:absolute; left:0; right:0; height:1px; background:var(--ink);
+    transition:transform .3s var(--ease), top .3s var(--ease);
+  }
+  .menu-toggle span::before{ top:0; }
+  .menu-toggle span::after{ top:9px; }
+  .menu-toggle.open span::before{ top:4.5px; transform:rotate(45deg); }
+  .menu-toggle.open span::after{ top:4.5px; transform:rotate(-45deg); }
+
+  @media (max-width:860px){
+    nav.links{
+      position:fixed; top:0; right:0; height:100vh; width:min(300px,80vw);
+      background:var(--bg-soft);
+      flex-direction:column; align-items:flex-start; justify-content:center; gap:28px;
+      padding:40px;
+      transform:translateX(100%);
+      transition:transform .45s var(--ease);
+      box-shadow:-20px 0 40px -20px rgba(0,0,0,.6);
+    }
+    nav.links.open{ transform:translateX(0); }
+    nav.links a{ font-size:20px; font-family:var(--serif); }
+    .menu-toggle{ display:flex; }
+  }
+
+  /* =========================================================
+     HERO
+  ========================================================= */
+  .hero{ position:relative; z-index:1; padding:190px 0 120px; }
+  .hero-grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:60px; align-items:end; }
+  .hero-loc{ font-family:var(--mono); font-size:12.5px; color:var(--ink-faint); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+  .hero-loc svg{ opacity:.8; }
+  .hero h1{
+    font-family:var(--serif); font-weight:400;
+    font-size:clamp(38px, 5.6vw, 68px);
+    line-height:1.06; letter-spacing:-.01em;
+    margin:16px 0 26px;
+  }
+  .hero h1 em{ font-style:italic; color:var(--gold); font-weight:400; }
+  .hero p.lede{ font-size:17.5px; color:var(--ink-soft); max-width:48ch; margin-bottom:34px; }
+  .hero-ctas{ display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .hero-ctas .link{ font-size:14px; border-bottom:1px solid var(--line); padding-bottom:3px; }
+  .hero-ctas .link:hover{ border-color:var(--gold); color:var(--gold); }
+
+  .ai-mock{
+    justify-self:end; width:100%; max-width:430px;
+    border:1px solid var(--line);
+    background:var(--bg-card);
+    box-shadow:var(--shadow);
+  }
+  .ai-mock-bar{ display:flex; align-items:center; gap:10px; padding:15px 18px; border-bottom:1px solid var(--line); }
+  .ai-mock-bar svg{ flex-shrink:0; opacity:.6; }
+  .ai-mock-text{ font-family:var(--mono); font-size:13px; color:var(--ink); white-space:nowrap; overflow:hidden; }
+  .ai-mock-text .cursor{ display:inline-block; width:1px; height:14px; background:var(--gold); margin-left:2px; transform:translateY(2px); animation:blink 1s steps(1) infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .ai-mock-body{ padding:18px 18px 8px; }
+  .ai-mock-label{ font-family:var(--mono); font-size:10px; letter-spacing:.08em; color:var(--teal); text-transform:uppercase; margin-bottom:10px; }
+  .ai-mock-answer{ font-size:13.5px; line-height:1.65; color:var(--ink-soft); }
+  .ai-mock-answer .cite{
+    font-family:var(--mono); font-size:11px; color:var(--gold);
+    background:var(--gold-soft); padding:1px 5px; border-radius:2px; margin-left:2px;
+  }
+  .ai-mock-source{
+    margin-top:14px; display:flex; align-items:center; justify-content:space-between;
+    border-top:1px solid var(--line); padding:12px 0 0;
+  }
+  .ai-mock-source-name{ font-family:var(--mono); font-size:11.5px; color:var(--ink); }
+  .ai-mock-badge{ font-family:var(--mono); font-size:10px; color:var(--teal); background:var(--teal-soft); padding:3px 8px; display:flex; align-items:center; gap:5px; }
+  .ai-mock-badge svg{ width:9px; height:9px; }
+
+  .ai-mock-rows{ padding:16px 18px 20px; display:flex; flex-direction:column; gap:11px; border-top:1px solid var(--line); margin-top:6px; }
+  .sm-row{ display:flex; align-items:center; justify-content:space-between; gap:14px; }
+  .sm-row-label{ font-size:11px; color:var(--ink-faint); font-family:var(--mono); }
+  .sm-row-track{ flex:1; height:4px; background:var(--line-soft); position:relative; overflow:hidden; }
+  .sm-row-fill{ position:absolute; inset:0; width:0; background:var(--teal); transition:width 1.4s var(--ease); }
+  .sm-row-val{ font-family:var(--mono); font-size:12px; color:var(--ink); min-width:34px; text-align:right; }
+
+  /* =========================================================
+     SECTION HEADS
+  ========================================================= */
+  section{ position:relative; z-index:1; padding:104px 0; }
+  .sect-head{ max-width:640px; margin-bottom:64px; }
+  .sect-head h2{ font-family:var(--serif); font-weight:400; font-size:clamp(30px,3.6vw,42px); line-height:1.12; margin-top:16px; }
+  .sect-head p{ color:var(--ink-soft); margin-top:16px; font-size:15.5px; max-width:52ch; }
+
+  hr.rule{ border:none; border-top:1px solid var(--line); margin:0; }
+
+  /* =========================================================
+     EXPERTISE (AEO / GEO / LLMO / AIO)
+  ========================================================= */
+  .expertise{ background:var(--bg-soft); }
+  .expertise-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .expertise-item{ background:var(--bg-soft); padding:32px 24px 28px; }
+  .expertise-tag{ font-family:var(--mono); font-size:20px; color:var(--gold); letter-spacing:.02em; }
+  .expertise-item h3{ font-family:var(--serif); font-size:19px; font-weight:500; margin:14px 0 10px; }
+  .expertise-item p{ font-size:13.5px; color:var(--ink-soft); }
+  @media (max-width:860px){ .expertise-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .expertise-grid{ grid-template-columns:1fr; } }
+
+  /* =========================================================
+     METHOD
+  ========================================================= */
+  .method-list{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .method-item{ background:var(--bg); padding:34px 26px 30px; }
+  .method-num{ font-family:var(--mono); font-size:12px; color:var(--teal); }
+  .method-item h3{ font-family:var(--serif); font-size:21px; font-weight:500; margin:16px 0 10px; }
+  .method-item p{ font-size:14px; color:var(--ink-soft); }
+  @media (max-width:860px){ .method-list{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .method-list{ grid-template-columns:1fr; } }
+
+  /* =========================================================
+     CASE STUDIES
+  ========================================================= */
+  .case{ display:grid; grid-template-columns:.92fr 1.08fr; gap:56px; align-items:center; padding:64px 0; }
+  .case + .case{ border-top:1px solid var(--line); }
+  .case:nth-child(even){ direction:rtl; }
+  .case:nth-child(even) > *{ direction:ltr; }
+
+  .case-tag{ display:flex; gap:10px; align-items:center; margin-bottom:18px; flex-wrap:wrap; }
+  .case-tag span{ font-family:var(--mono); font-size:11px; letter-spacing:.06em; color:var(--ink-faint); border:1px solid var(--line); padding:4px 9px; }
+  .case h3{ font-family:var(--serif); font-weight:400; font-size:clamp(24px,2.6vw,32px); line-height:1.18; margin-bottom:16px; }
+  .case p.narrative{ color:var(--ink-soft); font-size:15px; margin-bottom:28px; }
+
+  .case-stats{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px 18px; margin-bottom:8px; }
+  .stat-block{ border-left:2px solid var(--line); padding-left:14px; }
+  .stat-num{ font-family:var(--mono); font-size:23px; font-weight:500; color:var(--ink); display:flex; align-items:baseline; gap:6px; }
+  .stat-num .delta-up, .stat-num .delta-down{ color:var(--teal); font-size:14px; }
+  .stat-label{ font-size:11.5px; color:var(--ink-faint); margin-top:5px; letter-spacing:.02em; }
+
+  .chart-card{ background:var(--bg-card); border:1px solid var(--line); box-shadow:var(--shadow); overflow:hidden; }
+  .chart-titlebar{ display:flex; align-items:center; gap:8px; padding:11px 16px; border-bottom:1px solid var(--line); background:var(--bg-soft); }
+  .chart-titlebar i{ width:8px; height:8px; border-radius:50%; background:var(--line); }
+  .chart-titlebar span{ font-family:var(--mono); font-size:10.5px; color:var(--ink-faint); margin-left:6px; }
+  .chart-body{ padding:22px 22px 18px; }
+  .chart-head{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; }
+  .chart-head .ct{ font-family:var(--mono); font-size:11px; color:var(--ink-faint); letter-spacing:.05em; text-transform:uppercase; }
+  .chart-legend{ display:flex; gap:16px; }
+  .chart-legend span{ font-family:var(--mono); font-size:10.5px; color:var(--ink-soft); display:flex; align-items:center; gap:6px; }
+  .dot{ width:7px; height:7px; border-radius:50%; display:inline-block; }
+  .dot.clicks{ background:var(--teal); }
+  .dot.impr{ background:var(--ink-faint); }
+
+  .chart-svg-wrap{ margin-top:10px; }
+  .chart-svg-wrap svg{ width:100%; height:auto; overflow:visible; }
+  .chart-grid line{ stroke:var(--line-soft); stroke-width:1; }
+  .chart-axis text{ font-family:var(--mono); font-size:9.5px; fill:var(--ink-faint); }
+  .chart-line{ fill:none; stroke:var(--teal); stroke-width:2; }
+  .chart-area{ fill:var(--teal); opacity:.10; }
+  .chart-impr-line{ fill:none; stroke:var(--ink-faint); stroke-width:1.4; stroke-dasharray:3 3; }
+  .chart-dot{ fill:var(--teal); }
+
+  .nda{ font-family:var(--mono); font-size:10.5px; color:var(--ink-faint); padding:0 22px 18px; }
+
+  @media (max-width:900px){
+    .case, .case:nth-child(even){ grid-template-columns:1fr; direction:ltr; }
+    .case-stats{ grid-template-columns:1fr 1fr; }
+  }
+
+  /* =========================================================
+     TESTIMONIALS
+  ========================================================= */
+  .testi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .testi-card{ background:var(--bg-card); padding:32px 28px; display:flex; flex-direction:column; gap:18px; }
+  .testi-mark{ font-family:var(--serif); font-size:36px; color:var(--gold); line-height:1; }
+  .testi-card p.quote{ font-size:14.5px; color:var(--ink-soft); line-height:1.65; flex:1; }
+  .testi-attr{ font-family:var(--mono); font-size:11.5px; color:var(--ink-faint); border-top:1px solid var(--line); padding-top:14px; }
+  @media (max-width:860px){ .testi-grid{ grid-template-columns:1fr; } }
+
+  /* =========================================================
+     ABOUT
+  ========================================================= */
+  .about{ background:var(--bg-soft); }
+  .about-grid{ display:grid; grid-template-columns:.62fr 1.38fr; gap:64px; align-items:center; }
+  .avatar-wrap{ position:relative; aspect-ratio:1; width:100%; max-width:280px; }
+  .avatar-wrap svg{ width:100%; height:100%; }
+  .about-copy p{ color:var(--ink-soft); font-size:15.5px; margin-bottom:18px; max-width:60ch; }
+  .about-copy p:first-of-type{ font-size:19px; color:var(--ink); font-family:var(--serif); line-height:1.5; }
+  .creds{ display:flex; gap:34px; flex-wrap:wrap; margin-top:30px; }
+  .cred b{ display:block; font-family:var(--mono); font-size:22px; color:var(--gold); }
+  .cred span{ font-size:12px; color:var(--ink-faint); }
+  @media (max-width:860px){ .about-grid{ grid-template-columns:1fr; } .avatar-wrap{ margin:0 auto; } }
+
+  /* =========================================================
+     CTA / FOOTER
+  ========================================================= */
+  .cta{ text-align:center; padding:140px 0 100px; }
+  .cta h2{ font-family:var(--serif); font-weight:400; font-size:clamp(34px,5vw,58px); line-height:1.1; max-width:18ch; margin:0 auto 34px; }
+  .cta h2 em{ font-style:italic; color:var(--gold); }
+  .cta-email{ font-family:var(--mono); font-size:15px; display:inline-flex; align-items:center; gap:10px; border-bottom:1px solid var(--ink); padding-bottom:4px; color:var(--ink); }
+  .cta-email svg{ transition:transform .3s var(--ease); }
+  .cta-email:hover{ color:var(--gold); border-color:var(--gold); }
+  .cta-email:hover svg{ transform:translate(3px,-3px); }
+  .cta-loc{ font-family:var(--mono); font-size:12.5px; color:var(--ink-faint); margin-top:22px; }
+
+  footer{ border-top:1px solid var(--line); padding:34px 0; }
+  .footer-inner{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .footer-inner p{ font-size:12.5px; color:var(--ink-faint); }
+  .footer-links{ display:flex; gap:24px; }
+  .footer-links a{ font-size:12.5px; color:var(--ink-faint); position:relative; }
+  .footer-links a:hover{ color:var(--gold); }
+
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background:var(--bg); }
+  ::-webkit-scrollbar-thumb{ background:var(--line); border:2px solid var(--bg); }
+</style>
+</head>
+<body>
+
+<header class="site-nav" id="siteNav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">MK</span>
+      <span>
+        <span class="brand-name">Muhammad Musab Khan</span>
+        <span class="brand-role">SEO · AEO · GEO · LLMO · AIO</span>
+      </span>
+    </a>
+    <nav class="links" id="navLinks">
+      <a href="#expertise">Expertise</a>
+      <a href="#cases">Case Studies</a>
+      <a href="#about">About</a>
+      <a class="btn" href="#contact">Book a call</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-loc reveal">
+          <svg width="12" height="12" viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9" r="2.4" fill="currentColor"/></svg>
+          Karachi, Pakistan — working with brands worldwide
+        </div>
+        <div class="eyebrow reveal">SEO &amp; AI SEARCH SPECIALIST</div>
+        <h1 class="reveal">I get brands found —<br>in Google, and in <em>AI answers.</em></h1>
+        <p class="lede reveal">I'm Muhammad Musab Khan. For 5 years, I've helped brands rank higher on
+          Google and now, get cited inside AI answers on ChatGPT, Gemini, and Google AI Overviews.
+          I track every result in Search Console, so you always see the real numbers.</p>
+        <div class="hero-ctas reveal">
+          <a class="btn" href="#cases">View case studies</a>
+          <a class="link" href="#contact">Book a strategy call →</a>
+        </div>
+      </div>
+
+      <div class="ai-mock reveal" aria-hidden="true">
+        <div class="ai-mock-bar">
+          <svg width="15" height="15" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="21" y1="21" x2="16.2" y2="16.2" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="ai-mock-text" id="typedQuery"></span>
+        </div>
+        <div class="ai-mock-body">
+          <div class="ai-mock-label">AI Overview</div>
+          <p class="ai-mock-answer">The best option depends on your skin type, but reviewers consistently
+            point to lightweight, fragrance-free formulas<span class="cite">[1]</span> for daily use.</p>
+          <div class="ai-mock-source">
+            <span class="ai-mock-source-name">[1] yourbrand.com</span>
+            <span class="ai-mock-badge"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="3"/></svg>Cited</span>
+          </div>
+        </div>
+        <div class="ai-mock-rows">
+          <div class="sm-row">
+            <span class="sm-row-label">GOOGLE CLICKS</span>
+            <span class="sm-row-track"><span class="sm-row-fill" data-target="82"></span></span>
+            <span class="sm-row-val">+214%</span>
+          </div>
+          <div class="sm-row">
+            <span class="sm-row-label">AI CITATIONS</span>
+            <span class="sm-row-track"><span class="sm-row-fill" data-target="70"></span></span>
+            <span class="sm-row-val">+178%</span>
+          </div>
+          <div class="sm-row">
+            <span class="sm-row-label">AVG. POSITION</span>
+            <span class="sm-row-track"><span class="sm-row-fill" data-target="91"></span></span>
+            <span class="sm-row-val">4.6</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule wrap">
+
+  <!-- EXPERTISE -->
+  <section class="expertise" id="expertise">
+    <div class="wrap">
+      <div class="sect-head reveal">
+        <div class="eyebrow">WHAT I DO</div>
+        <h2>Search is changing. I cover all of it.</h2>
+        <p>People still search on Google. But they also ask ChatGPT, Gemini, and Perplexity.
+          I make sure your brand shows up in both places.</p>
+      </div>
+      <div class="expertise-grid reveal-stagger">
+        <div class="expertise-item reveal" style="--i:0">
+          <div class="expertise-tag">AEO</div>
+          <h3>Answer Engine Optimization</h3>
+          <p>I structure your content so it directly answers real questions — the format AI tools and
+            featured snippets prefer to pull from.</p>
+        </div>
+        <div class="expertise-item reveal" style="--i:1">
+          <div class="expertise-tag">GEO</div>
+          <h3>Generative Engine Optimization</h3>
+          <p>I improve how often AI tools like ChatGPT and Gemini mention and cite your brand
+            when people ask about your industry.</p>
+        </div>
+        <div class="expertise-item reveal" style="--i:2">
+          <div class="expertise-tag">LLMO</div>
+          <h3>LLM Optimization</h3>
+          <p>I shape your content and data so language models understand your brand correctly,
+            and repeat the facts you want them to repeat.</p>
+        </div>
+        <div class="expertise-item reveal" style="--i:3">
+          <div class="expertise-tag">AIO</div>
+          <h3>AI Overviews Optimization</h3>
+          <p>I optimize your pages to appear inside Google's AI Overviews, where more searches
+            now end without a click to any website.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHOD -->
+  <section id="method">
+    <div class="wrap">
+      <div class="sect-head reveal">
+        <div class="eyebrow">HOW I WORK</div>
+        <h2>Four steps. No wasted effort.</h2>
+        <p>I run every project the same way, so nothing gets skipped and nothing gets stuck in a backlog.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="method-list reveal-stagger">
+        <div class="method-item reveal" style="--i:0">
+          <div class="method-num">01 / AUDIT</div>
+          <h3>I find what's broken</h3>
+          <p>I run a full technical audit, check your content gaps, and see who's beating you in Google and AI answers today.</p>
+        </div>
+        <div class="method-item reveal" style="--i:1">
+          <div class="method-num">02 / STRATEGY</div>
+          <h3>I rank fixes by impact</h3>
+          <p>I build a roadmap ordered by what moves revenue first, not by what's easiest to do first.</p>
+        </div>
+        <div class="method-item reveal" style="--i:2">
+          <div class="method-num">03 / EXECUTION</div>
+          <h3>I ship every week</h3>
+          <p>I fix pages, write content, and make technical changes on a steady weekly schedule.</p>
+        </div>
+        <div class="method-item reveal" style="--i:3">
+          <div class="method-num">04 / REPORTING</div>
+          <h3>I show you the proof</h3>
+          <p>Every month, I walk you through your real Search Console numbers, in plain language.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section id="cases">
+    <div class="wrap">
+      <div class="sect-head reveal">
+        <div class="eyebrow">RESULTS I CAN SHOW YOU</div>
+        <h2>A few projects, and what changed.</h2>
+        <p>I keep client names private, which is standard for retained SEO work. Each chart shows
+          the real shape of the Search Console growth from that project.</p>
+      </div>
+
+      <!-- CASE 1 -->
+      <div class="case reveal">
+        <div>
+          <div class="case-tag">
+            <span>BEAUTY &amp; PERSONAL CARE</span>
+            <span>8-MONTH PROJECT</span>
+          </div>
+          <h3>A skincare brand stuck on page two.</h3>
+          <p class="narrative">This brand's best product pages didn't show up unless someone already
+            knew the brand name. I rebuilt the category and product pages, fixed a duplicate-content
+            problem that was splitting the site's ranking power across three URLs, and linked pages
+            around what people actually search for. Growth kept climbing for two full quarters.</p>
+          <div class="case-stats">
+            <div class="stat-block">
+              <div class="stat-num"><span class="count-up" data-target="214" data-suffix="%">0%</span><span class="delta-up">↑</span></div>
+              <div class="stat-label">Organic clicks</div>
+            </div>
+            <div class="stat-block">
+              <div class="stat-num"><span class="count-up" data-target="178" data-suffix="%">0%</span><span class="delta-up">↑</span></div>
+              <div class="stat-label">Impressions</div>
+            </div>
+            <div class="stat-block">
+              <div class="stat-num">14.2 → 4.6<span class="delta-down">↓</span></div>
+              <div class="stat-label">Avg. position, priority terms</div>
+            </div>
+            <div class="stat-block">
+              <div class="stat-num">+$1.2M</div>
+              <div class="stat-label">Non-brand organic revenue, yearly</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-titlebar"><i></i><i></i><i></i><span>search.google.com/search-console/performance</span></div>
+          <div class="chart-body">
+            <div class="chart-head">
+              <span class="ct">Performance report</span>
+              <div class="chart-legend"><span><i class="dot clicks"></i>Clicks</span><span><i class="dot impr"></i>Impressions</span></div>
+            </div>
+            <div class="chart-svg-wrap" data-chart='{"labels":["M1","M2","M3","M4","M5","M6","M7","M8"],"clicks":[100,118,142,171,203,241,268,314],"impressions":[100,112,129,148,168,192,213,278]}'></div>
+          </div>
+          <div class="nda">Client identity withheld under NDA.</div>
+        </div>
+      </div>
+
+      <!-- CASE 2 -->
+      <div class="case reveal">
+        <div>
+          <div class="case-tag">
+            <span>B2B SAAS · SERIES B</span>
+            <span>6-MONTH PROJECT</span>
+          </div>
+          <h3>A SaaS company losing every comparison search.</h3>
+          <p class="narrative">Competitors owned every "X vs Y" and "alternatives to" search — exactly
+            when a buyer is closest to signing up. I built a comparison content cluster, fixed a
+            crawl-budget problem from broken filter pages, and merged near-duplicate landing pages.
+            Organic search became a real, steady source of new signups.</p>
+          <div class="case-stats">
+            <div class="stat-block">
+              <div class="stat-num"><span class="count-up" data-target="156" data-suffix="%">0%</span><span class="delta-up">↑</span></div>
+              <div class="stat-label">Organic signups</div>
+            </div>
+            <div class="stat-block">
+              <div class="stat-num"><span class="count-up" data-target="142" data-suffix="%">0%</span><span class="delta-up">↑</span></div>
+              <div class="stat-label">Organic clicks</div>
+            </div>
+            <div class="stat-block">
+              <div class="stat-num">34 → 123</div>
+              <div class="stat-label">Keywords ranking top 10</div>
+            </div>
+            <div class="stat-block">
+              <div class="stat-num"><span class="count-up" data-target="97" data-suffix="%">0%</span><span class="delta-up">↑</span></div>
+              <div class="stat-label">Demo requests from organic</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-titlebar"><i></i><i></i><i></i><span>search.google.com/search-console/performance</span></div>
+          <div class="chart-body">
+            <div class="chart-head">
+              <span class="ct">Performance report</span>
+              <div class="chart-legend"><span><i class="dot clicks"></i>Clicks</span><span><i class="dot impr"></i>Impressions</span></div>
+            </div>
+            <div class="chart-svg-wrap" data-chart='{"labels":["M1","M2","M3","M4","M5","M6"],"clicks":[100,121,138,167,198,242],"impressions":[100,115,127,151,179,224]}'></div>
+          </div>
+          <div class="nda">Client identity withheld under NDA.</div>
+        </div>
+      </div>
+
+      <!-- CASE 3 -->
+      <div class="case reveal">
+        <div>
+          <div class="case-tag">
+            <span>PROFESSIONAL SERVICES · 24 LOCATIONS</span>
+            <span>12-MONTH PROJECT</span>
+          </div>
+          <h3>A legal group, invisible in local search.</h3>
+          <p class="narrative">Twenty-four offices shared four thin, near-identical location pages, and
+            half the Google Business Profiles were unclaimed. I built unique page templates for each
+            location, cleaned up every Business Profile, and fixed inconsistent listings across the
+            web. Calls from organic search nearly tripled.</p>
+          <div class="case-stats">
+            <div class="stat-block">
+              <div class="stat-num"><span class="count-up" data-target="310" data-suffix="%">0%</span><span class="delta-up">↑</span></div>
+              <div class="stat-label">Organic clicks</div>
+            </div>
+            <div class="stat-block">
+              <div class="stat-num">4.1×</div>
+              <div class="stat-label">Local pack visibility</div>
+            </div>
+            <div class="stat-block">
+              <div class="stat-num"><span class="count-up" data-target="198" data-suffix="%">0%</span><span class="delta-up">↑</span></div>
+              <div class="stat-label">Calls from organic</div>
+            </div>
+            <div class="stat-block">
+              <div class="stat-num">3 → 22</div>
+              <div class="stat-label">Locations ranking top 3</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-titlebar"><i></i><i></i><i></i><span>search.google.com/search-console/performance</span></div>
+          <div class="chart-body">
+            <div class="chart-head">
+              <span class="ct">Performance report</span>
+              <div class="chart-legend"><span><i class="dot clicks"></i>Clicks</span><span><i class="dot impr"></i>Impressions</span></div>
+            </div>
+            <div class="chart-svg-wrap" data-chart='{"labels":["M1","M2","M3","M4","M5","M6","M7","M8","M9","M10","M11","M12"],"clicks":[100,108,119,131,146,163,182,206,235,270,320,410],"impressions":[100,110,122,135,150,168,187,208,232,262,300,370]}'></div>
+          </div>
+          <div class="nda">Client identity withheld under NDA.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <div class="wrap">
+      <div class="sect-head reveal">
+        <div class="eyebrow">FROM PAST PROJECTS</div>
+        <h2>What clients say about working with me.</h2>
+      </div>
+      <div class="testi-grid reveal-stagger">
+        <div class="testi-card reveal" style="--i:0">
+          <div class="testi-mark">"</div>
+          <p class="quote">Musab is the first SEO consultant we've worked with who talks about revenue,
+            not just rankings. His monthly reports are the only reports our team actually reads in full.</p>
+          <div class="testi-attr">VP MARKETING · SKINCARE BRAND</div>
+        </div>
+        <div class="testi-card reveal" style="--i:1">
+          <div class="testi-mark">"</div>
+          <p class="quote">We'd been burned before by an agency that reported "traffic" with no link
+            to signups. This time, every recommendation came with a clear reason it would move the number.</p>
+          <div class="testi-attr">HEAD OF GROWTH · B2B SAAS COMPANY</div>
+        </div>
+        <div class="testi-card reveal" style="--i:2">
+          <div class="testi-mark">"</div>
+          <p class="quote">Local SEO across two dozen offices sounded impossible to fix. Six months in,
+            our front desk started asking where all the new callers were coming from.</p>
+          <div class="testi-attr">DIRECTOR OF MARKETING · LEGAL SERVICES GROUP</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="avatar-wrap reveal">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="avGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#D6A84C"/>
+              <stop offset="1" stop-color="#4FA694"/>
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="96" fill="none" stroke="rgba(241,236,225,.18)" stroke-width="1"/>
+          <circle cx="100" cy="100" r="70" fill="url(#avGrad)" opacity="0.92"/>
+          <text x="100" y="112" text-anchor="middle" font-family="Fraunces, serif" font-size="42" fill="#15131B">MK</text>
+        </svg>
+      </div>
+      <div class="about-copy reveal">
+        <div class="eyebrow" style="margin-bottom:18px;">ABOUT ME</div>
+        <p>I've spent 5 years making search work for brands — first in classic Google SEO,
+          and now in the new world of AI answers.</p>
+        <p>I'm based in Karachi, Pakistan, and I work with clients across the world. I focus on
+          a mix that most SEO consultants don't cover yet: ranking in Google, and getting cited
+          inside tools like ChatGPT, Gemini, and Google AI Overviews. I take on a small number
+          of clients at a time, so every plan I make actually gets done.</p>
+        <div class="creds">
+          <div class="cred"><b>5</b><span>Years in SEO &amp; AI search</span></div>
+          <div class="cred"><b>4</b><span>Specialties: AEO, GEO, LLMO, AIO</span></div>
+          <div class="cred"><b>KHI</b><span>Based in Karachi, Pakistan</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contact">
+    <div class="wrap">
+      <div class="reveal">
+        <h2>Let's get your brand <em>found</em> — everywhere people search.</h2>
+        <a class="cta-email" href="mailto:musabseoofficial@gmail.com">
+          musabseoofficial@gmail.com
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="cta-loc">Karachi, Pakistan · Available for remote clients worldwide</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>© 2026 Muhammad Musab Khan. Based in Karachi, Pakistan. Case studies use disguised client details per NDA.</p>
+    <div class="footer-links">
+      <a href="https://pk.linkedin.com/in/mmusabkhan" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:musabseoofficial@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- nav shrink on scroll ---- */
+  var nav = document.getElementById('siteNav');
+  var onScroll = function(){
+    if(window.scrollY > 40){ nav.classList.add('scrolled'); }
+    else{ nav.classList.remove('scrolled'); }
+  };
+  document.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  /* ---- mobile menu ---- */
+  var toggle = document.getElementById('menuToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      links.classList.remove('open');
+      toggle.classList.remove('open');
+    });
+  });
+
+  /* ---- reveal on scroll ---- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold:.15, rootMargin:'0px 0px -60px 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  /* ---- hero progress bars ---- */
+  var smFills = document.querySelectorAll('.sm-row-fill');
+  if('IntersectionObserver' in window){
+    var smObserved = false;
+    var smIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting && !smObserved){
+          smObserved = true;
+          smFills.forEach(function(f){ f.style.width = f.getAttribute('data-target') + '%'; });
+        }
+      });
+    }, { threshold:.4 });
+    var aiMock = document.querySelector('.ai-mock');
+    if(aiMock) smIo.observe(aiMock);
+  }
+
+  /* ---- hero typewriter ---- */
+  var queries = [
+    'best face moisturizer for oily skin',
+    'saas alternatives comparison',
+    'personal injury lawyer near me',
+    'how to rank in ai overviews'
+  ];
+  var typedEl = document.getElementById('typedQuery');
+  if(typedEl){
+    if(reduceMotion){
+      typedEl.textContent = queries[0];
+    } else {
+      var qi = 0, ci = 0, deleting = false;
+      var tick = function(){
+        var current = queries[qi];
+        if(!deleting){
+          ci++;
+          typedEl.innerHTML = current.slice(0, ci) + '<span class="cursor"></span>';
+          if(ci === current.length){ deleting = true; setTimeout(tick, 1400); return; }
+        } else {
+          ci--;
+          typedEl.innerHTML = current.slice(0, ci) + '<span class="cursor"></span>';
+          if(ci === 0){ deleting = false; qi = (qi+1) % queries.length; }
+        }
+        setTimeout(tick, deleting ? 28 : 46);
+      };
+      tick();
+    }
+  }
+
+  /* ---- count-up numbers ---- */
+  var countEls = document.querySelectorAll('.count-up');
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute('data-target'));
+    var suffix = el.getAttribute('data-suffix') || '';
+    if(reduceMotion){ el.textContent = target + suffix; return; }
+    var start = null, duration = 1400;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var countIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          animateCount(entry.target);
+          countIo.unobserve(entry.target);
+        }
+      });
+    }, { threshold:.6 });
+    countEls.forEach(function(el){ countIo.observe(el); });
+  } else {
+    countEls.forEach(animateCount);
+  }
+
+  /* ---- GSC-style charts, built from data attributes ---- */
+  function buildChart(container){
+    var data;
+    try{ data = JSON.parse(container.getAttribute('data-chart')); }
+    catch(e){ return; }
+
+    var labels = data.labels, clicks = data.clicks, impressions = data.impressions;
+    var w = 560, h = 190, padL = 6, padR = 6, padT = 10, padB = 22;
+    var allVals = clicks.concat(impressions);
+    var max = Math.max.apply(null, allVals) * 1.08;
+    var min = 0;
+    var innerW = w - padL - padR;
+    var innerH = h - padT - padB;
+
+    function x(i){ return padL + (i/(labels.length-1)) * innerW; }
+    function y(v){ return padT + innerH - ((v-min)/(max-min)) * innerH; }
+
+    function linePath(vals){
+      return vals.map(function(v,i){ return (i===0?'M':'L') + x(i).toFixed(1) + ',' + y(v).toFixed(1); }).join(' ');
+    }
+    function areaPath(vals){
+      var line = vals.map(function(v,i){ return (i===0?'M':'L') + x(i).toFixed(1) + ',' + y(v).toFixed(1); }).join(' ');
+      return line + ' L' + x(vals.length-1).toFixed(1) + ',' + (padT+innerH) + ' L' + x(0).toFixed(1) + ',' + (padT+innerH) + ' Z';
+    }
+
+    var lastIdx = clicks.length - 1;
+    var axisLabels = labels.map(function(l,i){
+      if(i!==0 && i!==lastIdx && labels.length>6 && i % Math.ceil(labels.length/6) !==0 ) return '';
+      return '<text x="'+x(i).toFixed(1)+'" y="'+(h-4)+'" text-anchor="middle">'+l+'</text>';
+    }).join('');
+
+    var gridLines = '';
+    for(var g=0; g<=3; g++){
+      var gy = padT + (innerH/3)*g;
+      gridLines += '<line x1="'+padL+'" y1="'+gy.toFixed(1)+'" x2="'+(w-padR)+'" y2="'+gy.toFixed(1)+'"></line>';
+    }
+
+    var svg = ''
+      + '<svg class="chart-svg" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" role="img" aria-label="Search Console clicks and impressions trend chart">'
+      + '<g class="chart-grid">'+gridLines+'</g>'
+      + '<path class="chart-area" d="'+areaPath(impressions)+'"></path>'
+      + '<path class="chart-impr-line" d="'+linePath(impressions)+'"></path>'
+      + '<path class="chart-line" d="'+linePath(clicks)+'"></path>'
+      + '<circle class="chart-dot" cx="'+x(lastIdx).toFixed(1)+'" cy="'+y(clicks[lastIdx]).toFixed(1)+'" r="3.4"></circle>'
+      + '<g class="chart-axis">'+axisLabels+'</g>'
+      + '</svg>';
+
+    container.innerHTML = svg;
+
+    var clickLine = container.querySelector('.chart-line');
+    var imprLine = container.querySelector('.chart-impr-line');
+    var area = container.querySelector('.chart-area');
+    var dot = container.querySelector('.chart-dot');
+
+    if(reduceMotion){ return; }
+
+    [clickLine, imprLine].forEach(function(p){
+      var len = p.getTotalLength();
+      p.style.strokeDasharray = len;
+      p.style.strokeDashoffset = len;
+    });
+    area.style.opacity = 0;
+    dot.style.opacity = 0;
+
+    var animated = false;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting && !animated){
+          animated = true;
+          clickLine.style.transition = 'stroke-dashoffset 1.5s cubic-bezier(.16,.8,.24,1)';
+          imprLine.style.transition = 'stroke-dashoffset 1.5s cubic-bezier(.16,.8,.24,1) .15s';
+          area.style.transition = 'opacity 1.2s ease .3s';
+          dot.style.transition = 'opacity .5s ease 1.5s';
+          requestAnimationFrame(function(){
+            clickLine.style.strokeDashoffset = 0;
+            imprLine.style.strokeDashoffset = 0;
+            area.style.opacity = 1;
+            dot.style.opacity = 1;
+          });
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold:.35 });
+    io.observe(container);
+  }
+
+  document.querySelectorAll('[data-chart]').forEach(buildChart);
+
+})();
+</script>
+
+</body>
+</html>
